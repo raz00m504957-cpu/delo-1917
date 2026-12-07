@@ -1,0 +1,24 @@
+{
+  "name": "Архив № 1914–1917",
+  "short_name": "Архив 1914–17",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171012",
+  "theme_color": "#241315",
+  "description": "Интерактивный исторический детектив: Первая мировая война и Великая российская революция.",
+  "icons": [
+    {
+      "src": "./icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

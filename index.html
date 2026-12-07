@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#241315">
+<meta name="description" content="Архив № 1914–1917 — интерактивный исторический детектив о Первой мировой войне и Великой российской революции.">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Архив № 1914–1917 — исторический детектив</title>
+<style>:root {
+  --bg:#171012;
+  --panel:#28191b;
+  --panel2:#352225;
+  --paper:#eadcc0;
+  --ink:#271b18;
+  --muted:#c8b7a5;
+  --red:#a94449;
+  --gold:#c7a46a;
+  --green:#739477;
+  --line:#684448;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:radial-gradient(circle at 20% 0%,#422629 0,#1c1214 42%,#100c0d 100%);
+  color:#f4eadb;
+  font:16px/1.5 Georgia,serif;
+  min-height:100vh;
+}
+
+button {
+  font:inherit;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+
+.wrap {
+  width:min(980px,100%);
+  margin:auto;
+  padding:20px 16px 48px;
+}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  border-bottom:1px solid var(--line);
+  padding:10px 0 16px;
+  margin-bottom:24px;
+}
+
+.brand {
+  letter-spacing:.14em;
+  font:700 12px/1.4 Arial,sans-serif;
+  color:var(--gold);
+}
+
+.caseid {
+  font:12px Arial;
+  color:var(--muted);
+}
+
+h1,h2,h3,p {
+  margin-top:0;
+}
+
+h1 {
+  font-size:clamp(34px,7vw,64px);
+  line-height:1.02;
+  letter-spacing:.02em;
+  margin-bottom:12px;
+}
+
+h2 {
+  font-size:clamp(25px,5vw,36px);
+}
+
+h3 {
+  font-size:21px;
+}
+
+.eyebrow {
+  color:var(--gold);
+  font:700 11px Arial;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+.lead {
+  font-size:18px;
+  color:#dfd0bd;
+  max-width:680px;
+}
+
+.hero {
+  padding:clamp(22px,5vw,48px);
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:linear-gradient(135deg,rgba(74,39,42,.92),rgba(31,20,22,.95));
+  box-shadow:0 18px 50px #0006;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:after {
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  border:1px solid #c7a46a33;
+  border-radius:50%;
+  right:-80px;
+  top:-75px;
+  box-shadow:0 0 0 18px #c7a46a0c,0 0 0 38px #c7a46a08;
+}
+
+.stamp {
+  display:inline-block;
+  border:2px solid var(--red);
+  color:#e1a2a0;
+  padding:5px 10px;
+  transform:rotate(-5deg);
+  font:700 11px Arial;
+  letter-spacing:.13em;
+  margin:8px 0 20px;
+}
+
+.btn {
+  border:1px solid var(--gold);
+  background:var(--gold);
+  color:#211618;
+  padding:13px 19px;
+  border-radius:9px;
+  font-weight:bold;
+  min-height:48px;
+}
+
+.btn.secondary {
+  background:transparent;
+  color:var(--paper);
+  border-color:#886b61;
+}
+
+.btn:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:22px;
+}
+
+.panel {
+  background:linear-gradient(145deg,#2c1d20,#211619);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px;
+  margin:18px 0;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.tile {
+  border:1px solid #654448;
+  background:#301f22;
+  border-radius:12px;
+  padding:15px;
+}
+
+.small {
+  font:12px Arial;
+  color:var(--muted);
+}
+
+.muted {
+  color:var(--muted);
+}
+
+.progress {
+  height:8px;
+  background:#120d0e;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0 18px;
+}
+
+.progress span {
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  width:0;
+  transition:width .25s;
+}
+
+.topline {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  font:12px Arial;
+  color:var(--muted);
+}
+
+.question {
+  font-size:20px;
+  margin:12px 0 18px;
+}
+
+.options {
+  display:grid;
+  gap:9px;
+}
+
+.option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: #352326;
+  color: #f4eadb;
+  border: 1px solid #684448;
+  border-radius: 10px;
+  padding: 13px;
+  min-height: 50px;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.option:hover {
+  border-color: #b89562;
+}
+
+.option:active {
+  transform: scale(.99);
+}
+
+.option.selected {
+  border-color: var(--gold);
+  background: #4a3030;
+}
+
+.option-mark {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #bca58b;
+  border-radius: 5px;
+  color: transparent;
+  font: bold 15px/1 Arial, sans-serif;
+}
+
+.option[data-kind="choice"] .option-mark {
+  border-radius: 50%;
+}
+
+.option.selected .option-mark {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #211618;
+}
+
+.option.selected[data-kind="choice"] .option-mark::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #211618;
+}
+
+.option.selected[data-kind="multi"] .option-mark::after {
+  content: "✓";
+}
+
+.option.correct {
+  border-color: var(--green);
+  background: #263b30;
+}
+
+.option.wrong {
+  border-color: #c45c5c;
+  background: #49282b;
+}
+
+.option-help {
+  margin: 15px 2px 0;
+  line-height: 1.5;
+}
+
+.feedback {
+  padding:13px;
+  border-left:3px solid var(--gold);
+  background:#1b1315;
+  color:#e5d7c6;
+  margin-top:14px;
+  border-radius:4px;
+}
+
+.matchgrid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.matchcard {
+  position: relative;
+  background: #eee1c8;
+  color: #281b19;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  padding: 16px 12px;
+  min-height: 160px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+
+.matchcard:hover {
+  transform: translateY(-2px);
+}
+
+.matchcard.selected {
+  border-color: #d1a85d;
+  box-shadow: 0 0 0 3px #d1a85d44, 0 8px 20px #0003;
+  transform: translateY(-3px);
+}
+
+.matchcard.done {
+  border-color: #78957a;
+  background: #dce8d8;
+  box-shadow: inset 0 0 0 2px #78957a44;
+}
+
+.matchcard.done::after {
+  content: "✓ ПАРА НАЙДЕНА";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 7px;
+  border-radius: 20px;
+  background: #355b42;
+  color: white;
+  font: 700 9px Arial, sans-serif;
+  letter-spacing: .04em;
+}
+
+.matchgrid + .option-help {
+  margin-top: 24px;
+}
+
+.matchgrid + .option-help {
+  margin-top: 24px;
+}
+
+.match-labels {
+  display: grid;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.match-label {
+  width: 100%;
+  text-align: left;
+  background: #352326;
+  color: #f4eadb;
+  border: 1px solid #684448;
+  border-radius: 10px;
+  padding: 13px 15px;
+  min-height: 50px;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+
+.match-label:hover {
+  border-color: var(--gold);
+  background: #493034;
+}
+
+.match-label:active {
+  transform: scale(.99);
+}
+
+.match-label:disabled {
+  opacity: .48;
+  cursor: default;
+}
+
+.match-message {
+  margin: 14px 2px 0;
+  min-height: 24px;
+  color: var(--gold);
+  font: 13px/1.5 Arial, sans-serif;
+}
+
+.illustration {
+  width:100%;
+  height:90px;
+  display:grid;
+  place-items:center;
+}
+
+.illustration svg {
+  max-width:150px;
+  width:100%;
+  height:90px;
+}
+
+.tag {
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:30px;
+  background:#4a3030;
+  color:#eadcc0;
+  font:11px Arial;
+}
+
+.paper {
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:12px;
+  padding:18px;
+}
+
+.result-folder {
+  max-width:520px;
+  margin:18px auto;
+  padding:24px 20px 28px;
+  background:linear-gradient(145deg,#6e3439,#3b2024);
+  border:1px solid #bd8c70;
+  border-radius:12px;
+  box-shadow:0 20px 45px #0008;
+  position:relative;
+}
+
+.result-folder:before {
+  content:"";
+  position:absolute;
+  top:-13px;
+  left:22px;
+  width:120px;
+  height:16px;
+  background:#754047;
+  border:1px solid #bd8c70;
+  border-bottom:0;
+  border-radius:8px 8px 0 0;
+}
+
+.seal {
+  width:90px;
+  height:90px;
+  border:3px double var(--gold);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  margin:15px auto;
+  color:var(--gold);
+  font:bold 12px Arial;
+  text-align:center;
+  transform:rotate(-9deg);
+}
+
+.footer {
+  text-align:center;
+  color:#8f7e72;
+  font:11px Arial;
+  margin-top:30px;
+}
+
+.hidden {
+  display:none!important;
+}
+
+
+@media (max-width: 620px) {
+.wrap {
+  padding:12px 12px 36px;
+}
+
+.grid {
+  grid-template-columns:1fr;
+}
+
+.matchgrid {
+  grid-template-columns:1fr 1fr;
+}
+
+.matchcard {
+  min-height:130px;
+  padding:8px;
+  font-size:13px;
+}
+
+.panel {
+  padding:16px;
+}
+
+.lead {
+  font-size:16px;
+}
+
+.btn {
+  width:100%;
+}
+
+.actions {
+  display:grid;
+}
+
+.topline {
+  font-size:11px;
+}
+
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">АРХИВ ИСТОРИЧЕСКИХ РАССЛЕДОВАНИЙ</div>
+    <div class="caseid">ДОСЬЕ 1914—1917</div>
+  </header>
+  <main id="app"></main>
+  <div class="footer">Учебный проект • Исторические задания • Версия 2.1</div>
+</div>
+<script>
+const app=document.getElementById('app');
+const state={stage:0,index:0,score:0,answers:[],selected:null,matchFirst:null,matchDone:[],feedback:false,matchMessage:''};
+const stages=[
+{title:'Первая мировая война',
+  id:'ДЕЛО № 001',
+  intro:'Европа на пороге катастрофы. Изучите улики, восстановите союзы и хронологию, чтобы установить, как началась и чем завершилась мировая война.',
+  tasks:[
+{
+  type:'match',
+  title:'Опознайте вещественные улики',
+  q:'Соедините каждую иллюстрацию с подходящим историческим понятием. Все три верные пары дают 1 балл за задание.',
+  pairs:[
+['trench','Окопная линия','Позиционная война'],['telegram','Телеграмма','Военная и дипломатическая связь'],['tank','Танк','Новое вооружение Первой мировой войны']]
+},
+
+{
+  type:'choice',
+  q:'Какие государства входили в Антанту к началу Первой мировой войны в 1914 году?',
+  opts:['Россия, Франция и Великобритания','Германия, Австро-Венгрия и Италия','Россия, Германия и Османская империя'],
+  a:0,
+  why:'К началу войны ядро Антанты составляли Россия, Франция и Великобритания. Состав блоков менялся в ходе войны.'},
+
+{
+  type:'multi',
+  q:'Выберите причины и предпосылки Первой мировой войны.',
+  opts:['Обострение противоречий между великими державами','Гонка вооружений и милитаризация','Борьба за колонии и рынки','Создание Организации Объединённых Наций'],
+  a:[0,1,2],
+  why:'К важным предпосылкам относились межгосударственные противоречия, борьба за влияние и вооружённое соперничество. ООН была создана после Второй мировой войны.'},
+
+{
+  type:'order',
+  q:'Расположите события в хронологическом порядке — от более раннего к более позднему.',
+  items:['Убийство эрцгерцога Франца Фердинанда в Сараеве','Начало Первой мировой войны','Вступление США в войну','Подписание Компьенского перемирия'],
+  a:[0,1,2,3],
+  why:'Убийство произошло 28 июня 1914 года; война началась в июле–августе 1914 года; США вступили в войну в 1917 году; перемирие было подписано 11 ноября 1918 года.'},
+
+{
+  type:'choice',
+  q:'Какое событие стало непосредственным поводом к началу июльского кризиса 1914 года?',
+  opts:['Убийство Франца Фердинанда в Сараеве','Октябрьская революция в России','Подписание Версальского договора'],
+  a:0,
+  why:'Убийство наследника австро-венгерского престола Франца Фердинанда и его супруги в Сараеве стало поводом к июльскому кризису.'},
+
+{
+  type:'multi',
+  q:'Какие утверждения о Первой мировой войне верны?',
+  opts:['Война продолжалась с 1914 по 1918 год','В ходе войны широко применялись пулемёты и артиллерия','США вступили в войну на стороне Антанты','Война завершилась в 1916 году'],
+  a:[0,1,2],
+  why:'Первая мировая война продолжалась в 1914–1918 годах. США вступили в неё на стороне Антанты в 1917 году.'},
+
+{
+  type:'choice',
+  q:'Как назывался мирный договор, подписанный Германией после окончания войны?',
+  opts:['Версальский договор','Брестский мир','Тильзитский мир'],
+  a:0,
+  why:'Версальский мирный договор с Германией был подписан 28 июня 1919 года.'},
+
+{
+  type:'choice',
+  q:'Какое государство вышло из войны после заключения Брестского мира в марте 1918 года?',
+  opts:['Советская Россия','Франция','Великобритания'],
+  a:0,
+  why:'Советская Россия подписала Брестский мир с державами Четверного союза 3 марта 1918 года.'},
+
+{
+  type:'choice',
+  q:'Какое последствие Первой мировой войны существенно изменило политическую карту Европы?',
+  opts:['Распад нескольких империй','Создание Римской империи','Объединение всех европейских государств в одно'],
+  a:0,
+  why:'После войны распались Российская, Германская, Австро-Венгерская и Османская империи.'},
+
+{
+  type:'multi',
+  q:'Какие империи распались в результате Первой мировой войны и связанных с ней революций?',
+  opts:['Российская','Германская','Австро-Венгерская','Империя инков'],
+  a:[0,1,2],
+  why:'В результате войны и революционных процессов прекратили существование Российская, Германская, Австро-Венгерская и Османская империи.'},
+
+{
+  type:'choice',
+  q:'Что обычно называют позиционной войной?',
+  opts:['Противостояние на укреплённых линиях фронта','Войну исключительно на море','Отсутствие военных действий'],
+  a:0,
+  why:'Позиционная война характеризуется устойчивой линией фронта, системой укреплений и длительным противостоянием.'},
+
+{
+  type:'choice',
+  q:'Какое событие произошло в 1917 году и повлияло на ход войны на Восточном фронте?',
+  opts:['Революции в России','Начало Крымской войны','Образование СССР'],
+  a:0,
+  why:'Революции 1917 года привели к глубокому политическому кризису в России и в итоге к выходу страны из войны.'},
+
+{
+  type:'choice',
+  q:'Когда было подписано Компьенское перемирие, завершившее боевые действия между Германией и союзниками?',
+  opts:['11 ноября 1918 года','28 июня 1914 года','3 марта 1918 года'],
+  a:0,
+  why:'Компьенское перемирие было подписано 11 ноября 1918 года и завершило боевые действия на Западном фронте.'},
+
+{
+  type:'multi',
+  q:'Выберите верные утверждения о вступлении США в Первую мировую войну.',
+  opts:['США вступили в войну в 1917 году','США воевали на стороне Антанты','США вступили в войну в 1914 году'],
+  a:[0,1],
+  why:'США объявили войну Германии в апреле 1917 года и выступили на стороне Антанты.'},
+
+{
+  type:'choice',
+  q:'Какое понятие обозначает объединение государств для совместной защиты и достижения политических целей?',
+  opts:['Военно-политический союз','Абсолютизм','Индустриализация'],
+  a:0,
+  why:'Военно-политические союзы связывали государства взаимными обязательствами и влияли на расширение конфликта.'},
+
+{
+  type:'choice',
+  q:'Какое событие произошло уже после окончания боевых действий в 1918 году?',
+  opts:['Подписание Версальского договора в 1919 году','Убийство Франца Фердинанда в 1914 году','Вступление США в войну в 1917 году'],
+  a:0,
+  why:'Версальский договор был подписан 28 июня 1919 года, уже после перемирия.'},
+
+{
+  type:'choice',
+  q:'Как назывался договор, заключённый между Советской Россией и Центральными державами в 1918 году?',
+  opts:['Брестский мир','Версальский договор','Сен-Жерменский договор'],
+  a:0,
+  why:'Брестский мир был подписан 3 марта 1918 года и закрепил выход Советской России из войны.'}
+]},
+{title:'Великая российская революция',
+  id:'ДЕЛО № 002',
+  intro:'Российская империя переживает глубокий кризис. Вам предстоит выяснить, почему пала монархия, как возникло двоевластие и каким образом большевики пришли к власти.',
+  tasks:[
+{
+  type:'choice',
+  q:'Какое событие стало непосредственным результатом Февральской революции 1917 года?',
+  opts:['Падение монархии и отречение Николая II','Образование СССР','Начало Первой мировой войны'],
+  a:0,
+  why:'Февральская революция привела к падению монархии. Николай II отрёкся от престола в марте 1917 года по новому стилю.'},
+
+{
+  type:'multi',
+  q:'Какие факторы способствовали революционному кризису в России?',
+  opts:['Тяготы Первой мировой войны','Аграрный и рабочий вопросы','Кризис самодержавия','Победа в космической гонке'],
+  a:[0,1,2],
+  why:'Война усилила экономические и социальные противоречия, обострив аграрный, рабочий и политический вопросы.'},
+
+{
+  type:'choice',
+  q:'Что историки называют двоевластием весной 1917 года?',
+  opts:['Сосуществование Временного правительства и Советов','Разделение России на две империи','Правление двух императоров'],
+  a:0,
+  why:'Двоевластие — сложившееся после Февральской революции сосуществование Временного правительства и Советов.'},
+
+{
+  type:'order',
+  q:'Расположите события 1917 года в правильной последовательности.',
+  items:['Февральская революция','Образование Временного правительства','Июльские дни','Октябрьское вооружённое восстание'],
+  a:[0,1,2,3],
+  why:'Эти события последовательно отражают развитие революционного кризиса в 1917 году.'},
+
+{
+  type:'choice',
+  q:'Кто возглавил Временное правительство после июльского кризиса 1917 года?',
+  opts:['Александр Керенский','Владимир Ленин','Николай II'],
+  a:0,
+  why:'Александр Керенский стал министром-председателем Временного правительства в июле 1917 года.'},
+
+{
+  type:'multi',
+  q:'Какие решения были приняты II Всероссийским съездом Советов в октябре 1917 года?',
+  opts:['Декрет о мире','Декрет о земле','Версальский договор'],
+  a:[0,1],
+  why:'Съезд Советов принял Декрет о мире и Декрет о земле.'},
+
+{
+  type:'choice',
+  q:'Как назывался орган, руководивший подготовкой вооружённого восстания в Петрограде?',
+  opts:['Военно-революционный комитет','Государственная дума 1906 года','Лига Наций'],
+  a:0,
+  why:'Петроградский военно-революционный комитет сыграл важную роль в организации восстания.'},
+
+{
+  type:'choice',
+  q:'Какое событие стало одним из символов Октябрьского восстания?',
+  opts:['Взятие Зимнего дворца','Бородинское сражение','Подписание манифеста 17 октября 1905 года'],
+  a:0,
+  why:'Зимний дворец был занят отрядами восставших, Временное правительство было свергнуто.'},
+
+{
+  type:'choice',
+  q:'Какой договор вывел Советскую Россию из Первой мировой войны?',
+  opts:['Брестский мир','Версальский договор','Парижский мир'],
+  a:0,
+  why:'Брестский мир был заключён 3 марта 1918 года.'},
+
+{
+  type:'multi',
+  q:'Какие последствия имела революция?',
+  opts:['Изменение государственного строя','Установление власти Советов','Развитие политического и социального конфликта, связанного с Гражданской войной','Немедленное вступление России в НАТО'],
+  a:[0,1,2],
+  why:'Революция привела к смене власти и государственного строя, а политический конфликт перерос в Гражданскую войну.'},
+
+{
+  type:'choice',
+  q:'В каком году был образован СССР?',
+  opts:['1922','1917','1945'],
+  a:0,
+  why:'Союз Советских Социалистических Республик был образован 30 декабря 1922 года.'},
+
+{
+  type:'choice',
+  q:'Как называлась партия, пришедшая к власти в результате Октябрьского восстания?',
+  opts:['Большевики','Кадеты','Октябристы'],
+  a:0,
+  why:'Большевики во главе с Владимиром Лениным сыграли ведущую роль в Октябрьском восстании.'},
+
+{
+  type:'choice',
+  q:'Какой орган стал высшим органом власти по решениям II съезда Советов?',
+  opts:['Всероссийский центральный исполнительный комитет','Лига Наций','Государственный совет Российской империи'],
+  a:0,
+  why:'Съезд избрал ВЦИК — Всероссийский центральный исполнительный комитет.'},
+
+{
+  type:'multi',
+  q:'Какие лозунги были связаны с политической программой большевиков в 1917 году?',
+  opts:['Мир — народам','Земля — крестьянам','Вся власть Советам','Война до победного конца'],
+  a:[0,1,2],
+  why:'Лозунги мира, земли и власти Советов были важной частью большевистской политической агитации.'},
+
+{
+  type:'choice',
+  q:'Какое событие произошло в России после Октябрьской революции и стало частью дальнейшего революционного процесса?',
+  opts:['Гражданская война','Столетняя война','Война за испанское наследство'],
+  a:0,
+  why:'После революции развернулась Гражданская война, сопровождавшаяся иностранной интервенцией.'},
+
+{
+  type:'choice',
+  q:'Как назывался представительный орган, созданный в Петрограде в дни Февральской революции?',
+  opts:['Петроградский Совет рабочих и солдатских депутатов','Лига Наций','Учредительное собрание 1918 года'],
+  a:0,
+  why:'Петроградский Совет стал одним из центров политической власти после падения монархии.'},
+
+{
+  type:'choice',
+  q:'Какое требование было одним из важнейших для крестьян в 1917 году?',
+  opts:['Решение земельного вопроса','Восстановление крепостного права','Отмена местного самоуправления'],
+  a:0,
+  why:'Земельный вопрос был одним из ключевых социальных противоречий в России.'},
+
+{
+  type:'choice',
+  q:'Какое событие стало важным шагом к прекращению участия России в Первой мировой войне?',
+  opts:['Подписание Брестского мира','Подписание Версальского договора','Вступление США в войну'],
+  a:0,
+  why:'Брестский мир 3 марта 1918 года оформил выход Советской России из войны.'}
+]}
+];
+function svg(kind) {
+  const common = 'fill="none" stroke="#382729" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';
+
+  if (kind === 'trench') {
+    return `<svg viewBox="0 0 160 95">
+      <path d="M5 24h150M5 70h150" stroke="#a88a60" stroke-width="3"/>
+      <path d="M10 24l12 10v22l12 0 8-12 15 0 8 12h20l8-12h18l10 12h20" ${common}/>
+      <path d="M15 70l12-10 14 0 10 10M90 70l12-10 15 0 12 10" stroke="#8a6546" stroke-width="4"/>
+      <circle cx="42" cy="27" r="5" fill="#a94449"/>
+    </svg>`;
+  }
+
+  if (kind === 'telegram') {
+    return `<svg viewBox="0 0 160 95">
+      <path d="M35 10h75l18 18v58H35z" fill="#e1cfad" stroke="#382729" stroke-width="4"/>
+      <path d="M110 10v19h18M48 43h65M48 54h55M48 65h61" stroke="#745c48" stroke-width="3"/>
+      <circle cx="105" cy="72" r="10" fill="#a94449"/>
+    </svg>`;
+  }
+
+  return `<svg viewBox="0 0 160 95">
+    <path d="M25 55h105l-9-24H52L25 55z" fill="#6d7770" stroke="#382729" stroke-width="4"/>
+    <path d="M45 31V18h38v13M18 58h124v15H18z" fill="#8a947e" stroke="#382729" stroke-width="4"/>
+    <circle cx="40" cy="75" r="10" fill="#382729"/>
+    <circle cx="72" cy="75" r="10" fill="#382729"/>
+    <circle cx="105" cy="75" r="10" fill="#382729"/>
+    <path d="M85 22h48" stroke="#382729" stroke-width="5"/>
+  </svg>`;
+}
+function renderHome() {
+  app.innerHTML = `
+    <section class="hero">
+      <div class="eyebrow">Секретное историческое досье</div>
+      <div class="stamp">АРХИВ • ДОСТУП РАЗРЕШЁН</div>
+      <h1>Архив<br>№ 1914–1917</h1>
+      <p class="lead">Два исторических дела. Десятки улик. Ваша задача — восстановить события, отделить факты от ошибок и заслужить звание лучшего следователя архива.</p>
+
+      <div class="grid">
+        <div class="tile">
+          <div class="eyebrow">Дело № 001</div>
+          <h3>Первая мировая война</h3>
+          <p class="small">Причины, союзы, события и последствия 1914–1918 годов.</p>
+          <span class="tag">17 заданий • 17 баллов</span>
+        </div>
+        <div class="tile">
+          <div class="eyebrow">Дело № 002</div>
+          <h3>Великая российская революция</h3>
+          <p class="small">Кризис империи, Февраль, двоевластие и Октябрь 1917 года.</p>
+          <span class="tag">18 заданий • 18 баллов</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" onclick="startStage(0)">Открыть первое дело</button>
+        <button class="btn secondary" onclick="showAbout()">О правилах расследования</button>
+      </div>
+    </section>
+  `;
+}
+
+function showAbout() {
+  app.innerHTML = `
+    <section class="panel">
+      <div class="eyebrow">Инструкция следователя</div>
+      <h2>Как вести расследование</h2>
+      <p>Количество заданий зависит от выбранного дела: первое содержит 17 заданий, второе — 18. За каждое задание можно получить 1 балл. Внутри есть выбор ответа, множественный выбор, сопоставление иллюстраций и понятий, а также восстановление хронологии.</p>
+      <p>За полностью правильное выполнение задания начисляется 1 балл. В задании на сопоставление балл начисляется, если верно найдены все три пары. После ответа показывается историческое пояснение.</p>
+      <p class="muted">Пороговые результаты: 0–5 — дело зашло в тупик; 6–10 — расследование продвинулось; 11 и более — выдающийся результат.</p>
+      <button class="btn" onclick="renderHome()">Назад</button>
+    </section>
+  `;
+}
+
+function startStage(stageIndex) {
+  state.stage = stageIndex;
+  state.index = 0;
+  state.score = 0;
+  state.answers = [];
+  state.selected = null;
+  state.matchFirst = null;
+  state.matchDone = [];
+  state.matchMessage = '';
+  state.feedback = false;
+  renderTask();
+}
+
+function shell(content) {
+  const stage = stages[state.stage];
+  app.innerHTML = `
+    <div class="topline">
+      <span>${stage.id}</span>
+      <span>ЗАДАНИЕ ${state.index + 1} / ${stage.tasks.length}</span>
+      <span>БАЛЛЫ: ${state.score}</span>
+    </div>
+    <div class="progress">
+      <span style="width:${(state.index / stage.tasks.length) * 100}%"></span>
+    </div>
+    ${content}
+  `;
+}
+
+function renderTask() {
+  const task = stages[state.stage].tasks[state.index];
+  if (!task) {
+    showResult();
+    return;
+  }
+
+  let body = `
+    <section class="panel">
+      <div class="eyebrow">${stages[state.stage].title}</div>
+      <h2>${task.title || 'Историческая улика'}</h2>
+      <p class="question">${task.q}</p>
+  `;
+
+  if (task.type === 'choice' || task.type === 'multi') {
+    const isMulti = task.type === 'multi';
+    body += `<div class="options">${task.opts.map((option, index) => {
+      const selected = isMulti
+        ? Array.isArray(state.selected) && state.selected.includes(index)
+        : state.selected === index;
+      return `
+        <button class="option ${selected ? 'selected' : ''}"
+          data-kind="${task.type}"
+          aria-pressed="${selected}"
+          onclick="selectOption(${index}, '${task.type}')">
+          <span class="option-mark" aria-hidden="true"></span>
+          <span>${option}</span>
+        </button>
+      `;
+    }).join('')}</div>`;
+
+    if (isMulti) {
+      body += '<p class="small option-help">Можно выбрать несколько вариантов ответа.</p>';
+    }
+  }
+
+  if (task.type === 'order') {
+    body += `
+      <p class="small option-help">Нажимайте события в правильной последовательности.</p>
+      <div class="options">${task.items.map((item, index) => {
+        const selected = Array.isArray(state.selected) && state.selected.includes(index);
+        const number = selected ? state.selected.indexOf(index) + 1 : '↕';
+        return `
+          <button class="option ${selected ? 'selected' : ''}"
+            aria-pressed="${selected}"
+            onclick="orderPick(${index})">
+            <span class="option-mark">${number}</span>
+            <span>${item}</span>
+          </button>
+        `;
+      }).join('')}</div>
+    `;
+  }
+
+  if (task.type === 'match') {
+    body += `
+      <div class="matchgrid">
+        ${task.pairs.map((pair, index) => `
+          <button class="matchcard ${state.matchDone.includes(index) ? 'done' : ''} ${state.matchFirst === index ? 'selected' : ''}"
+            aria-pressed="${state.matchFirst === index}"
+            ${state.matchDone.includes(index) ? 'disabled' : ''}
+            onclick="matchPick(${index})">
+            <div class="illustration">${svg(pair[0])}</div>
+            <b>${pair[1]}</b>
+            <span class="small">${state.matchDone.includes(index) ? 'Соответствие подтверждено' : 'Нажмите, чтобы выбрать'}</span>
+          </button>
+        `).join('')}
+      </div>
+      <p class="small option-help">Сначала выберите иллюстрацию, затем подходящее к ней понятие. Найденные пары будут отмечены.</p>
+      <div class="match-labels">
+        ${[2, 0, 1].map(pairIndex => `
+          <button class="match-label"
+            ${state.matchDone.includes(pairIndex) ? 'disabled' : ''}
+            onclick="matchLabel(${pairIndex})">
+            ${task.pairs[pairIndex][2]}
+          </button>
+        `).join('')}
+      </div>
+      <p class="match-message" aria-live="polite">${state.matchMessage}</p>
+    `;
+  }
+
+  body += `
+      <div class="actions">
+        <button class="btn" id="checkBtn" onclick="checkAnswer()">Проверить улику</button>
+      </div>
+      <div id="feedback"></div>
+    </section>
+  `;
+  shell(body);
+}
+function selectOption(index, type) {
+  if (state.feedback) return;
+
+  if (type === 'choice') {
+    state.selected = index;
+  } else {
+    if (!Array.isArray(state.selected)) state.selected = [];
+    state.selected = state.selected.includes(index)
+      ? state.selected.filter(item => item !== index)
+      : [...state.selected, index];
+  }
+
+  renderTask();
+}
+
+function orderPick(index) {
+  if (state.feedback) return;
+  if (!Array.isArray(state.selected)) state.selected = [];
+
+  if (state.selected.includes(index)) {
+    state.selected = state.selected.filter(item => item !== index);
+  } else if (state.selected.length < 4) {
+    state.selected.push(index);
+  }
+
+  renderTask();
+}
+
+function matchPick(index) {
+  if (state.feedback || state.matchDone.includes(index)) return;
+  state.matchFirst = index;
+  state.matchMessage = 'Теперь выберите понятие, которое соответствует этой иллюстрации.';
+  renderTask();
+}
+
+function matchLabel(pairIndex) {
+  if (state.feedback || state.matchFirst === null) return;
+
+  if (state.matchFirst === pairIndex) {
+    state.matchDone.push(pairIndex);
+    state.matchMessage = 'Верно! Пара найдена. Продолжайте сопоставление.';
+    state.matchFirst = null;
+  } else {
+    state.matchMessage = 'Это не та пара. Выберите другое понятие или другую иллюстрацию.';
+  }
+  renderTask();
+}
+function checkAnswer() {
+  if (state.feedback) return;
+
+  const task = stages[state.stage].tasks[state.index];
+  let earned = 0;
+  let correct = false;
+
+  if (task.type === 'choice') {
+    correct = state.selected === task.a;
+  }
+
+  if (task.type === 'multi') {
+    correct = Array.isArray(state.selected)
+      && state.selected.length === task.a.length
+      && task.a.every(answer => state.selected.includes(answer));
+  }
+
+  if (task.type === 'order') {
+    correct = Array.isArray(state.selected)
+      && state.selected.length === task.a.length
+      && task.a.every((answer, index) => state.selected[index] === answer);
+  }
+
+  if (task.type === 'match') {
+    correct = state.matchDone.length === task.pairs.length;
+  }
+
+  earned = correct ? 1 : 0;
+  state.score += earned;
+  state.answers.push({ correct, earned });
+  state.feedback = true;
+
+  const message = task.why || 'Все три пары должны быть сопоставлены верно.';
+  document.getElementById('checkBtn').disabled = true;
+  document.getElementById('feedback').innerHTML = `
+    <div class="feedback">
+      <b>${correct ? 'Улика подтверждена' : 'Есть неточности'}</b><br>
+      ${message}<br>
+      <span class="small">Получено баллов за задание: ${earned}</span>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="nextTask()">
+        ${state.index === stages[state.stage].tasks.length - 1 ? 'Завершить дело' : 'Следующая улика'}
+      </button>
+    </div>
+  `;
+}
+function nextTask() {
+  state.index++;
+  state.selected = null;
+  state.matchFirst = null;
+  state.matchDone = [];
+  state.matchMessage = '';
+  state.feedback = false;
+  renderTask();
+}
+
+function showResult() {
+  const score = state.score;
+  const maxScore = stages[state.stage].tasks.length;
+  const low = score <= 5;
+  const middle = score >= 6 && score <= 10;
+
+  const title = low
+    ? 'Дело зашло в тупик'
+    : middle
+      ? 'Расследование сдвинулось с места'
+      : 'Лучший следователь архива';
+  const description = low
+    ? 'Улик пока недостаточно, чтобы восстановить картину событий. Не отчаивайтесь: изучите материалы и попробуйте снова.'
+    : middle
+      ? 'Благодаря вашей работе расследование продвинулось. Часть обстоятельств установлена, но некоторые детали ещё требуют проверки.'
+      : 'Вы блестяще справились с расследованием! Архив присваивает вам звание лучшего следователя. Следующее историческое дело готово к открытию.';
+  const stamp = low ? 'ДЕЛО НЕ РАСКРЫТО' : middle ? 'ЕСТЬ ПРОГРЕСС' : 'ОТЛИЧНАЯ РАБОТА';
+  const nextButton = state.stage === 0
+    ? `<button class="btn secondary" onclick="continueToRevolution()">Перейти к делу № 002</button>`
+    : `<button class="btn secondary" onclick="renderHome()">В архив дел</button>`;
+  const nextNote = state.stage === 0
+    ? `<p class="small" style="margin-top:12px">${low ? 'Следующее дело можно открыть после повторного изучения материалов.' : 'Готовы продолжить расследование Великой российской революции?'}</p>`
+    : '';
+
+  app.innerHTML = `
+    <section class="panel" style="text-align:center">
+      <div class="eyebrow">Итоговое заключение</div>
+      <h2>${stages[state.stage].title}</h2>
+      <div class="result-folder">
+        <div class="eyebrow">Архивное досье • ${stages[state.stage].id}</div>
+        <div class="seal">${stamp}</div>
+        <h2>${title}</h2>
+        <p>${description}</p>
+        <div style="font-size:42px;color:#e5c58d;font-weight:bold">${score} / ${maxScore}</div>
+        <p class="small">Набрано баллов</p>
+      </div>
+      <p class="muted">Ваш результат сохранится только в этом прохождении. Вы можете повторить дело, чтобы улучшить результат.</p>
+      <div class="actions" style="justify-content:center">
+        <button class="btn" onclick="startStage(${state.stage})">Повторить расследование</button>
+        ${nextButton}
+      </div>
+      ${nextNote}
+    </section>
+  `;
+}
+
+function continueToRevolution() {
+  if (state.score < 6) {
+    alert('Сначала наберите не менее 6 баллов, чтобы открыть следующее дело.');
+    return;
+  }
+
+  app.innerHTML = `
+    <section class="hero">
+      <div class="eyebrow">Новое дело разблокировано</div>
+      <div class="stamp">ДОСТУП ОТКРЫТ</div>
+      <h1>Продолжить игру?</h1>
+      <p class="lead">Первая мировая война изменила политическую карту мира. Но для России её последствия оказались особенно глубокими. Следующее досье — Великая российская революция 1917 года.</p>
+      <div class="actions">
+        <button class="btn" onclick="startStage(1)">Открыть дело № 002</button>
+        <button class="btn secondary" onclick="renderHome()">Вернуться в архив</button>
+      </div>
+    </section>
+  `;
+}
+
+renderHome();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
